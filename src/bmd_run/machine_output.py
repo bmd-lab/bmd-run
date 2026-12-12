@@ -26,7 +26,9 @@ from .machine import RUN_STAGES, render_incar_value
 
 OUTPUT_SCHEMA = "bmd_run.machine_output"
 OUTPUT_SCHEMA_VERSION = 1
-REFERENCE_COMMIT = "e3fbb3beaf5c0084023df9fcdd76deea4edc4778"
+# bmd-compute main the plan and attempt projections were last verified against with recorded responses
+# (tests/fixtures/compute_api_v1_main_f428ed0); originally e3fbb3b.
+REFERENCE_COMMIT = "f428ed065a42cd2037de94f46f590de4495debcb"
 COMMANDS = ("plan", "prepare", "submit", "status")
 
 

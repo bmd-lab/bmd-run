@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bmd_run.machine_output/1",
   "title": "BMD Run machine-API output document, schema version 1",
-  "description": "Emitted on stdout by every 'bmd-run api' command run with --json, on success and on error. Every object is closed. Every string in 'result' and 'error' is a client constant, the client's own copy of a member of its closed BMD Compute machine-API v1 vocabulary (pinned to bmd-compute e3fbb3b), a value from the user's own request, a digest, job ID or timestamp re-rendered by the client after strict pattern checks, or a bounded number. No Compute prose is relayed and the API token never appears.",
+  "description": "Emitted on stdout by every 'bmd-run api' command run with --json, on success and on error. Every object is closed. Every string in 'result' and 'error' is a client constant, the client's own copy of a member of its closed BMD Compute machine-API v1 vocabulary (pinned to bmd-compute e3fbb3b, re-verified at f428ed0), a value from the user's own request, a digest, job ID or timestamp re-rendered by the client after strict pattern checks, or a bounded number. No Compute prose is relayed and the API token never appears.",
   "type": "object",
   "required": [
     "client",
@@ -568,7 +568,8 @@
             {
               "enum": [
                 "not_selected",
-                "already_selected"
+                "already_selected",
+                "unsupported_for_workflow"
               ]
             },
             {
@@ -757,6 +758,18 @@
                     "type": "number"
                   }
                 ]
+              }
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
               }
             }
           ]

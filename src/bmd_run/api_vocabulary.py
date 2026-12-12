@@ -1,10 +1,19 @@
 """Closed vocabularies for BMD Compute's machine API v1, owned by the client.
 
 Pinned to bmd-compute ``e3fbb3b`` (``docs/machine_api.md``, ``compute_api/``,
-``backend/calculations/``). As with the frozen v1 adapter (``v1_vocabulary``),
-a string received from Compute is reported only if it equals a member of one of
-these sets, and the client then reports its own copy of that member. Anything
-else is counted as unrecognised and not shown.
+``backend/calculations/``) and re-verified against bmd-compute main ``f428ed0``:
+the request vocabulary, Desired Outputs, stage types, theories, modifiers,
+consideration ids / statuses / selection states / automatic application states
+/ methods, plan digest versions, policy names, QOS, resource selection values,
+attempt states, label keys and field problem codes all match there (the only
+addition is ``unsupported_for_workflow``). ``ERROR_STATUS`` still lists the
+submission-quota codes Compute removed after e3fbb3b (``*_cap_exceeded``,
+``resource_limit_exceeded``); they are recognised but no longer sent.
+
+As with the frozen v1 adapter (``v1_vocabulary``), a string received from
+Compute is reported only if it equals a member of one of these sets, and the
+client then reports its own copy of that member. Anything else is counted as
+unrecognised and not shown.
 
 These sets are used to recognise values. The client makes no scientific
 decision with them: Compute alone resolves workflows, treatments, inputs and
@@ -27,7 +36,7 @@ PLAN_DIGEST_VERSIONS = (1, 2)  # 2: Automatic Resource Selection R1 (QOS and res
 STRUCTURE_FORMATS = ("poscar", "cif")
 WORKFLOW_MODES = ("desired_output", "custom")
 
-# backend/calculations/models.py at e3fbb3b (phonon_forces is representation only).
+# backend/calculations/models.py at e3fbb3b, unchanged at f428ed0 (phonon_forces is representation only).
 STAGE_TYPES = v1.STAGE_TYPES + ("phonon_forces",)
 THEORIES = v1.THEORIES
 MODIFIERS = v1.MODIFIERS
@@ -50,7 +59,10 @@ PHONON_KPATH_SCHEMES = ("seekpath", "setyawan_curtarolo", "hinuma", "latimer_mun
 # backend/calculations/method_considerations.py, default_treatments.py, dft_u_policy.py
 CONSIDERATION_IDS = v1.CONSIDERATION_IDS
 CONSIDERATION_STATUSES = ("recommended_for_consideration", "suppressed_by_d0_gate")
-SELECTION_STATES = ("not_selected", "already_selected")
+# unsupported_for_workflow: re-verified against bmd-compute f428ed0 (the other two states there,
+# workflow_not_provided and invalid_workflow, cannot appear in a plan: the API always sends a
+# validated workflow).
+SELECTION_STATES = ("not_selected", "already_selected", "unsupported_for_workflow")
 AUTOMATIC_APPLICATION_STATES = ("applied", "omitted_unsupported_combination", "not_applicable", "advisory")
 CONSIDERATION_METHODS = ("dft_u", "soc", "spin_polarisation", "dispersion")
 

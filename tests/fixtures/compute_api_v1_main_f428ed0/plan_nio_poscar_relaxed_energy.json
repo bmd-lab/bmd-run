@@ -1,0 +1,1258 @@
+{
+  "case": "plan_nio_poscar_relaxed_energy",
+  "request": {
+    "body": {
+      "structure": {
+        "format": "poscar",
+        "text": "NiO\n4.3\n1.0 0.0 0.0\n0.0 1.0 0.0\n0.0 0.0 1.0\nNi O\n1 1\ndirect\n0.0 0.0 0.0\n0.5 0.5 0.5\n"
+      },
+      "workflow": {
+        "desired_output": "relaxed_energy"
+      }
+    },
+    "method": "POST",
+    "path": "/api/v1/plans",
+    "principal": "planner"
+  },
+  "response": {
+    "body": {
+      "api_version": "v1",
+      "automatic_treatments": {
+        "advisory_consideration_ids": [],
+        "applied_treatments": [
+          {
+            "application_state": "applied",
+            "consideration_id": "spin.composition_screen",
+            "display_name": "Spin Polarised",
+            "modifier": "spin_polarized",
+            "source": "backend.calculations.default_treatments",
+            "stage_applications": [
+              {
+                "stage_index": 1,
+                "stage_type": "relax",
+                "stage_type_label": "Geometry Optimisation",
+                "theory": "pbe",
+                "theory_label": "PBE"
+              },
+              {
+                "stage_index": 2,
+                "stage_type": "relax",
+                "stage_type_label": "Geometry Optimisation",
+                "theory": "pbe",
+                "theory_label": "PBE"
+              },
+              {
+                "stage_index": 3,
+                "stage_type": "static",
+                "stage_type_label": "Static Energy",
+                "theory": "pbe",
+                "theory_label": "PBE"
+              }
+            ],
+            "stage_indices": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "application_state": "applied",
+            "consideration_id": "dftu.mp_oxide_fluoride",
+            "display_name": "DFT+U",
+            "modifier": "dft_u",
+            "source": "backend.calculations.default_treatments",
+            "stage_applications": [
+              {
+                "stage_index": 1,
+                "stage_type": "relax",
+                "stage_type_label": "Geometry Optimisation",
+                "theory": "pbe",
+                "theory_label": "PBE"
+              },
+              {
+                "stage_index": 2,
+                "stage_type": "relax",
+                "stage_type_label": "Geometry Optimisation",
+                "theory": "pbe",
+                "theory_label": "PBE"
+              },
+              {
+                "stage_index": 3,
+                "stage_type": "static",
+                "stage_type_label": "Static Energy",
+                "theory": "pbe",
+                "theory_label": "PBE"
+              }
+            ],
+            "stage_indices": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "base_workflow": {
+          "label": null,
+          "recipe": "relaxed_energy",
+          "stages": [
+            {
+              "label": null,
+              "modifiers": [],
+              "options": {
+                "geometry_relaxation": {
+                  "pass": 1,
+                  "protocol": "bmd_compute.geometry_relaxation",
+                  "version": 1
+                }
+              },
+              "stage_type": "relax",
+              "theory": "pbe"
+            },
+            {
+              "label": null,
+              "modifiers": [],
+              "options": {
+                "geometry_relaxation": {
+                  "pass": 2,
+                  "protocol": "bmd_compute.geometry_relaxation",
+                  "version": 1
+                }
+              },
+              "stage_type": "relax",
+              "theory": "pbe"
+            },
+            {
+              "label": null,
+              "modifiers": [],
+              "options": {},
+              "stage_type": "static",
+              "theory": "pbe"
+            }
+          ]
+        },
+        "desired_output": "relaxed_energy",
+        "dft_u": {
+          "consideration_id": "dftu.mp_oxide_fluoride",
+          "d_counts": [
+            {
+              "Ni": 8.0
+            }
+          ],
+          "deciding_anion": "O",
+          "decision": "apply",
+          "elements": [
+            "Ni",
+            "O"
+          ],
+          "gate": "d_electrons_present",
+          "gate_reason": "At least one charge-balanced oxidation-state assignment leaves a triggering element with d electrons.",
+          "generated_stages": [
+            {
+              "LDAU": true,
+              "LDAUJ": [
+                0,
+                0
+              ],
+              "LDAUL": [
+                2,
+                0
+              ],
+              "LDAUTYPE": 2,
+              "LDAUU": [
+                6.2,
+                0
+              ],
+              "LMAXMIX": 4,
+              "poscar_symbols": [
+                "Ni",
+                "O"
+              ],
+              "potcar_symbols": [
+                "Ni",
+                "O"
+              ],
+              "stage_index": 1,
+              "stage_type": "relax",
+              "theory": "pbe"
+            },
+            {
+              "LDAU": true,
+              "LDAUJ": [
+                0,
+                0
+              ],
+              "LDAUL": [
+                2,
+                0
+              ],
+              "LDAUTYPE": 2,
+              "LDAUU": [
+                6.2,
+                0
+              ],
+              "LMAXMIX": 4,
+              "poscar_symbols": [
+                "Ni",
+                "O"
+              ],
+              "potcar_symbols": [
+                "Ni",
+                "O"
+              ],
+              "stage_index": 2,
+              "stage_type": "relax",
+              "theory": "pbe"
+            },
+            {
+              "LDAU": true,
+              "LDAUJ": [
+                0,
+                0
+              ],
+              "LDAUL": [
+                2,
+                0
+              ],
+              "LDAUTYPE": 2,
+              "LDAUU": [
+                6.2,
+                0
+              ],
+              "LMAXMIX": 4,
+              "poscar_symbols": [
+                "Ni",
+                "O"
+              ],
+              "potcar_symbols": [
+                "Ni",
+                "O"
+              ],
+              "stage_index": 3,
+              "stage_type": "static",
+              "theory": "pbe"
+            }
+          ],
+          "most_electronegative_element": "O",
+          "mp_anion_basis": [
+            "F",
+            "O"
+          ],
+          "mp_rule_triggered": true,
+          "oxidation_state_guesses": [
+            {
+              "Ni": 2.0,
+              "O": -2.0
+            }
+          ],
+          "parameter_source_record": {
+            "atomate2_table_matches_mprelaxset": true,
+            "generator_config": "atomate2.vasp.sets.base._BASE_VASP_SET",
+            "mprelaxset_yaml": "pymatgen/io/vasp/MPRelaxSet.yaml",
+            "mprelaxset_yaml_sha256": "c9b0a519588fb3709509a9f9964632692584905e2961a0fe2e5f657561913083",
+            "packages": {
+              "atomate2": "0.1.5",
+              "pymatgen": "2026.5.4",
+              "pymatgen-core": "2026.7.16"
+            },
+            "parameter_source": "pymatgen.io.vasp.sets.MPRelaxSet (MPRelaxSet.yaml INCAR LDAU*)"
+          },
+          "parameters": {
+            "LDAUTYPE": 2,
+            "deciding_anion": "O",
+            "parameter_source": "pymatgen.io.vasp.sets.MPRelaxSet (MPRelaxSet.yaml INCAR LDAU*)",
+            "policy_id": "bmd_compute.dft_u",
+            "policy_version": 1,
+            "species": {
+              "Ni": {
+                "J": 0,
+                "L": 2,
+                "U": 6.2
+              },
+              "O": {
+                "J": 0,
+                "L": 0,
+                "U": 0
+              }
+            }
+          },
+          "policy_id": "bmd_compute.dft_u",
+          "policy_version": 1,
+          "rule_id": "pymatgen.MPRelaxSet.most_electronegative_oxide_fluoride",
+          "triggering_elements": [
+            "Ni"
+          ]
+        },
+        "mode": "bmd_managed_desired_output",
+        "not_applicable_considerations": [],
+        "omitted_treatments": [],
+        "resolved_workflow": {
+          "label": null,
+          "recipe": "relaxed_energy",
+          "stages": [
+            {
+              "label": null,
+              "modifiers": [
+                "dft_u",
+                "spin_polarized"
+              ],
+              "options": {
+                "dft_u": {
+                  "LDAUTYPE": 2,
+                  "deciding_anion": "O",
+                  "parameter_source": "pymatgen.io.vasp.sets.MPRelaxSet (MPRelaxSet.yaml INCAR LDAU*)",
+                  "policy_id": "bmd_compute.dft_u",
+                  "policy_version": 1,
+                  "species": {
+                    "Ni": {
+                      "J": 0,
+                      "L": 2,
+                      "U": 6.2
+                    },
+                    "O": {
+                      "J": 0,
+                      "L": 0,
+                      "U": 0
+                    }
+                  }
+                },
+                "geometry_relaxation": {
+                  "pass": 1,
+                  "protocol": "bmd_compute.geometry_relaxation",
+                  "version": 1
+                },
+                "plane_wave_cutoff": {
+                  "ENCUT": 550,
+                  "functional": "PBE_64",
+                  "increment_ev": 50,
+                  "max_enmax_ev": 400.0,
+                  "metadata": {
+                    "digest": "sha256:f12a154be6c5faefeeebd1c48a62422921ca840b86c02efc10d660c26bf87294",
+                    "schema": "bmd_compute.potcar_enmax",
+                    "schema_version": 1,
+                    "synthetic": false
+                  },
+                  "potcars": [
+                    {
+                      "ENMAX": 269.532,
+                      "TITEL": "PAW_PBE Ni 02Aug2007",
+                      "sha256": "bde0b7a69dbbe5155e6aeef3a1bec4c2f1dadf9dd7abd715899ab051906b2808",
+                      "symbol": "Ni"
+                    },
+                    {
+                      "ENMAX": 400.0,
+                      "TITEL": "PAW_PBE O 08Apr2002",
+                      "sha256": "8a74b9a1f5fdb3d0c3e0183c7873177abdbef07d407b310b7edcd9ed0a3eea64",
+                      "symbol": "O"
+                    }
+                  ],
+                  "rule": {
+                    "id": "bmd_compute.plane_wave_cutoff",
+                    "version": 1
+                  },
+                  "safety_factor": 1.3
+                }
+              },
+              "stage_type": "relax",
+              "theory": "pbe"
+            },
+            {
+              "label": null,
+              "modifiers": [
+                "dft_u",
+                "spin_polarized"
+              ],
+              "options": {
+                "dft_u": {
+                  "LDAUTYPE": 2,
+                  "deciding_anion": "O",
+                  "parameter_source": "pymatgen.io.vasp.sets.MPRelaxSet (MPRelaxSet.yaml INCAR LDAU*)",
+                  "policy_id": "bmd_compute.dft_u",
+                  "policy_version": 1,
+                  "species": {
+                    "Ni": {
+                      "J": 0,
+                      "L": 2,
+                      "U": 6.2
+                    },
+                    "O": {
+                      "J": 0,
+                      "L": 0,
+                      "U": 0
+                    }
+                  }
+                },
+                "geometry_convergence": {
+                  "acceptance": {
+                    "max_abs_pressure_kbar": 1.0,
+                    "max_abs_stress_component_kbar": 2.0,
+                    "max_force_ev_a": 0.001,
+                    "max_magnetisation_change_mub": 0.1
+                  },
+                  "initial_encut": 550,
+                  "max_refinements": 1,
+                  "probe_encut": 850,
+                  "refinement_encut": 700,
+                  "rule": {
+                    "id": "bmd_compute.geometry_convergence",
+                    "version": 1
+                  }
+                },
+                "geometry_relaxation": {
+                  "pass": 2,
+                  "protocol": "bmd_compute.geometry_relaxation",
+                  "version": 1
+                },
+                "plane_wave_cutoff": {
+                  "ENCUT": 550,
+                  "functional": "PBE_64",
+                  "increment_ev": 50,
+                  "max_enmax_ev": 400.0,
+                  "metadata": {
+                    "digest": "sha256:f12a154be6c5faefeeebd1c48a62422921ca840b86c02efc10d660c26bf87294",
+                    "schema": "bmd_compute.potcar_enmax",
+                    "schema_version": 1,
+                    "synthetic": false
+                  },
+                  "potcars": [
+                    {
+                      "ENMAX": 269.532,
+                      "TITEL": "PAW_PBE Ni 02Aug2007",
+                      "sha256": "bde0b7a69dbbe5155e6aeef3a1bec4c2f1dadf9dd7abd715899ab051906b2808",
+                      "symbol": "Ni"
+                    },
+                    {
+                      "ENMAX": 400.0,
+                      "TITEL": "PAW_PBE O 08Apr2002",
+                      "sha256": "8a74b9a1f5fdb3d0c3e0183c7873177abdbef07d407b310b7edcd9ed0a3eea64",
+                      "symbol": "O"
+                    }
+                  ],
+                  "rule": {
+                    "id": "bmd_compute.plane_wave_cutoff",
+                    "version": 1
+                  },
+                  "safety_factor": 1.3
+                }
+              },
+              "stage_type": "relax",
+              "theory": "pbe"
+            },
+            {
+              "label": null,
+              "modifiers": [
+                "dft_u",
+                "spin_polarized"
+              ],
+              "options": {
+                "dft_u": {
+                  "LDAUTYPE": 2,
+                  "deciding_anion": "O",
+                  "parameter_source": "pymatgen.io.vasp.sets.MPRelaxSet (MPRelaxSet.yaml INCAR LDAU*)",
+                  "policy_id": "bmd_compute.dft_u",
+                  "policy_version": 1,
+                  "species": {
+                    "Ni": {
+                      "J": 0,
+                      "L": 2,
+                      "U": 6.2
+                    },
+                    "O": {
+                      "J": 0,
+                      "L": 0,
+                      "U": 0
+                    }
+                  }
+                }
+              },
+              "stage_type": "static",
+              "theory": "pbe"
+            }
+          ]
+        },
+        "source": "backend.calculations.default_treatments"
+      },
+      "capability_schema_version": 1,
+      "method_considerations": {
+        "considerations": [
+          {
+            "applicable_stage_types": [
+              "band_structure",
+              "dos",
+              "relax",
+              "static"
+            ],
+            "automatic_application_state": "applied",
+            "automatic_stage_indices": [
+              1,
+              2,
+              3
+            ],
+            "id": "spin.composition_screen",
+            "method": "spin_polarisation",
+            "modifier": "spin_polarized",
+            "policy_source": {
+              "authority": "BMD Compute executable method-consideration policy",
+              "implementation": "backend.calculations.method_considerations",
+              "policy_id": "bmd_compute.method_considerations",
+              "policy_version": 6,
+              "rule_id": "spin.composition_screen"
+            },
+            "selection_state": "already_selected",
+            "status": "recommended_for_consideration",
+            "trigger_classes": [
+              "3d_spin_screen"
+            ],
+            "trigger_elements": [
+              "Ni"
+            ]
+          },
+          {
+            "applicable_stage_types": [
+              "band_structure",
+              "dos",
+              "relax",
+              "static"
+            ],
+            "automatic_application_state": "applied",
+            "automatic_stage_indices": [
+              1,
+              2,
+              3
+            ],
+            "id": "dftu.mp_oxide_fluoride",
+            "method": "dft_u",
+            "modifier": "dft_u",
+            "policy_source": {
+              "authority": "BMD Compute executable method-consideration policy",
+              "dft_u_policy_id": "bmd_compute.dft_u",
+              "dft_u_policy_version": 1,
+              "implementation": "backend.calculations.method_considerations",
+              "policy_id": "bmd_compute.method_considerations",
+              "policy_version": 6,
+              "rule_id": "dftu.mp_oxide_fluoride"
+            },
+            "selection_state": "already_selected",
+            "status": "recommended_for_consideration",
+            "trigger_classes": [
+              "mp_ggau_o"
+            ],
+            "trigger_elements": [
+              "Ni"
+            ]
+          }
+        ],
+        "policy_version": 6
+      },
+      "plan_digest": "sha256:9e88b5bb5b363be27d840cdb865676e397ba1f05b823d96b40438f7e1ff19e19",
+      "plan_digest_version": 2,
+      "policies": {
+        "automatic_dft_u": {
+          "id": "bmd_compute.dft_u",
+          "version": 1
+        },
+        "automatic_resources": {
+          "id": "bmd_compute.automatic_resources",
+          "version": 2
+        },
+        "custodian": {
+          "id": "bmd_compute.vasp",
+          "version": 1
+        },
+        "method_considerations": {
+          "version": 6
+        },
+        "new_calculation_admission": {
+          "id": "bmd_compute.new_calculation_admission",
+          "version": 1
+        },
+        "plan_digest": {
+          "id": "bmd_compute.plan_digest",
+          "version": 2
+        },
+        "runtime_parity": {
+          "id": "bmd_compute.runtime_parity",
+          "version": 1
+        }
+      },
+      "request": {
+        "desired_output": "relaxed_energy",
+        "structure_format": "poscar",
+        "workflow_mode": "desired_output"
+      },
+      "resource_selection": {
+        "policy": {
+          "id": "bmd_compute.automatic_resources",
+          "version": 2
+        },
+        "sources": {
+          "cpus": "automatic",
+          "memory_gb": "automatic",
+          "queue": "automatic",
+          "walltime": "automatic"
+        },
+        "walltime": {
+          "basis": "empirical_estimate",
+          "explanation": "Empirical estimate: 6 PBE stage(s) inside the range calibrated on BMD Compute runs, sized from k-points, bands and FFT grid with a 1.5x safety margin and allowance for the slowest compute nodes. Includes the worst case of the adaptive geometry convergence (higher-cutoff probe, one refinement relaxation and a final probe); the calculation may finish earlier.",
+          "recommended": "04:15:00",
+          "stages": [
+            {
+              "class": "calibrated",
+              "index": 1,
+              "reason": null,
+              "seconds": 3424.5
+            },
+            {
+              "class": "calibrated",
+              "index": 2,
+              "reason": null,
+              "seconds": 3424.5
+            },
+            {
+              "class": "calibrated",
+              "index": 3,
+              "reason": null,
+              "seconds": 447.274
+            },
+            {
+              "class": "calibrated",
+              "index": 4,
+              "reason": null,
+              "seconds": 498.396
+            },
+            {
+              "class": "calibrated",
+              "index": 5,
+              "reason": null,
+              "seconds": 4422.69
+            },
+            {
+              "class": "calibrated",
+              "index": 6,
+              "reason": null,
+              "seconds": 498.396
+            }
+          ]
+        }
+      },
+      "resources": {
+        "account": "power-leeburton-users_v2",
+        "cpus": 24,
+        "memory_gb": 32,
+        "nodes": 1,
+        "partition": "leeburton-pool",
+        "qos": "owner100d",
+        "walltime": "04:15:00"
+      },
+      "schema": "bmd_compute.api.plan",
+      "schema_version": 1,
+      "scientific_inputs": {
+        "potcar_functional": "PBE_64",
+        "stages": [
+          {
+            "incar": {
+              "settings": {
+                "ALGO": "Fast",
+                "EDIFF": 1e-06,
+                "EDIFFG": -0.01,
+                "ENCUT": 550.0,
+                "IBRION": 2,
+                "ISIF": 3,
+                "ISMEAR": 0,
+                "ISPIN": 2,
+                "LASPH": true,
+                "LCHARG": false,
+                "LDAU": true,
+                "LDAUJ": [
+                  0,
+                  0
+                ],
+                "LDAUL": [
+                  2,
+                  0
+                ],
+                "LDAUPRINT": 1,
+                "LDAUTYPE": 2,
+                "LDAUU": [
+                  6.2,
+                  0
+                ],
+                "LMAXMIX": 4,
+                "LREAL": false,
+                "LWAVE": false,
+                "MAGMOM": [
+                  5,
+                  0.6
+                ],
+                "NCORE": 4,
+                "NELM": 200,
+                "NSW": 99,
+                "PREC": "Accurate",
+                "SIGMA": 0.2
+              },
+              "sha256": "9932ae8ad71fdcb03b44aff5cc43cc9135d02a3169d9bbc1c0a2bd06c6acaa25"
+            },
+            "index": 1,
+            "kpoints": {
+              "kpts": [
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "kpts_shift": [
+                0,
+                0,
+                0
+              ],
+              "num_kpts": 0,
+              "sha256": "54f499edff4a4d085a1079a6ade6388e15c21c705eb30d50fb3276d70dcfd351",
+              "style": "Gamma"
+            },
+            "modifiers": [
+              "dft_u",
+              "spin_polarized"
+            ],
+            "options": {
+              "dft_u": {
+                "LDAUTYPE": 2,
+                "deciding_anion": "O",
+                "parameter_source": "pymatgen.io.vasp.sets.MPRelaxSet (MPRelaxSet.yaml INCAR LDAU*)",
+                "policy_id": "bmd_compute.dft_u",
+                "policy_version": 1,
+                "species": {
+                  "Ni": {
+                    "J": 0,
+                    "L": 2,
+                    "U": 6.2
+                  },
+                  "O": {
+                    "J": 0,
+                    "L": 0,
+                    "U": 0
+                  }
+                }
+              },
+              "geometry_relaxation": {
+                "pass": 1,
+                "protocol": "bmd_compute.geometry_relaxation",
+                "version": 1
+              },
+              "plane_wave_cutoff": {
+                "ENCUT": 550,
+                "functional": "PBE_64",
+                "increment_ev": 50,
+                "max_enmax_ev": 400.0,
+                "metadata": {
+                  "digest": "sha256:f12a154be6c5faefeeebd1c48a62422921ca840b86c02efc10d660c26bf87294",
+                  "schema": "bmd_compute.potcar_enmax",
+                  "schema_version": 1,
+                  "synthetic": false
+                },
+                "potcars": [
+                  {
+                    "ENMAX": 269.532,
+                    "TITEL": "PAW_PBE Ni 02Aug2007",
+                    "sha256": "bde0b7a69dbbe5155e6aeef3a1bec4c2f1dadf9dd7abd715899ab051906b2808",
+                    "symbol": "Ni"
+                  },
+                  {
+                    "ENMAX": 400.0,
+                    "TITEL": "PAW_PBE O 08Apr2002",
+                    "sha256": "8a74b9a1f5fdb3d0c3e0183c7873177abdbef07d407b310b7edcd9ed0a3eea64",
+                    "symbol": "O"
+                  }
+                ],
+                "rule": {
+                  "id": "bmd_compute.plane_wave_cutoff",
+                  "version": 1
+                },
+                "safety_factor": 1.3
+              }
+            },
+            "poscar": {
+              "num_sites": 2,
+              "reduced_formula": "NiO",
+              "sha256": "1b7718d77617e45eeaae4b02ce297f20f81abad75defe81044a2ec6449883aab"
+            },
+            "potcar_symbols": [
+              "Ni",
+              "O"
+            ],
+            "stage_type": "relax",
+            "theory": "pbe",
+            "vasp_executable": "vasp_std"
+          },
+          {
+            "incar": {
+              "settings": {
+                "ALGO": "Fast",
+                "EDIFF": 1e-07,
+                "EDIFFG": -0.001,
+                "ENCUT": 550.0,
+                "IBRION": 2,
+                "ISIF": 3,
+                "ISMEAR": 0,
+                "ISPIN": 2,
+                "LASPH": true,
+                "LCHARG": false,
+                "LDAU": true,
+                "LDAUJ": [
+                  0,
+                  0
+                ],
+                "LDAUL": [
+                  2,
+                  0
+                ],
+                "LDAUPRINT": 1,
+                "LDAUTYPE": 2,
+                "LDAUU": [
+                  6.2,
+                  0
+                ],
+                "LMAXMIX": 4,
+                "LORBIT": 11,
+                "LREAL": false,
+                "LWAVE": false,
+                "MAGMOM": [
+                  5,
+                  0.6
+                ],
+                "NCORE": 4,
+                "NELM": 200,
+                "NSW": 99,
+                "PREC": "Accurate",
+                "SIGMA": 0.2
+              },
+              "sha256": "2162126ef674c6c752240e67c466beffe8e48f043d95f0e76716aaa689ed3194"
+            },
+            "index": 2,
+            "kpoints": {
+              "kpts": [
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "kpts_shift": [
+                0,
+                0,
+                0
+              ],
+              "num_kpts": 0,
+              "sha256": "54f499edff4a4d085a1079a6ade6388e15c21c705eb30d50fb3276d70dcfd351",
+              "style": "Gamma"
+            },
+            "modifiers": [
+              "dft_u",
+              "spin_polarized"
+            ],
+            "options": {
+              "dft_u": {
+                "LDAUTYPE": 2,
+                "deciding_anion": "O",
+                "parameter_source": "pymatgen.io.vasp.sets.MPRelaxSet (MPRelaxSet.yaml INCAR LDAU*)",
+                "policy_id": "bmd_compute.dft_u",
+                "policy_version": 1,
+                "species": {
+                  "Ni": {
+                    "J": 0,
+                    "L": 2,
+                    "U": 6.2
+                  },
+                  "O": {
+                    "J": 0,
+                    "L": 0,
+                    "U": 0
+                  }
+                }
+              },
+              "geometry_convergence": {
+                "acceptance": {
+                  "max_abs_pressure_kbar": 1.0,
+                  "max_abs_stress_component_kbar": 2.0,
+                  "max_force_ev_a": 0.001,
+                  "max_magnetisation_change_mub": 0.1
+                },
+                "initial_encut": 550,
+                "max_refinements": 1,
+                "probe_encut": 850,
+                "refinement_encut": 700,
+                "rule": {
+                  "id": "bmd_compute.geometry_convergence",
+                  "version": 1
+                }
+              },
+              "geometry_relaxation": {
+                "pass": 2,
+                "protocol": "bmd_compute.geometry_relaxation",
+                "version": 1
+              },
+              "plane_wave_cutoff": {
+                "ENCUT": 550,
+                "functional": "PBE_64",
+                "increment_ev": 50,
+                "max_enmax_ev": 400.0,
+                "metadata": {
+                  "digest": "sha256:f12a154be6c5faefeeebd1c48a62422921ca840b86c02efc10d660c26bf87294",
+                  "schema": "bmd_compute.potcar_enmax",
+                  "schema_version": 1,
+                  "synthetic": false
+                },
+                "potcars": [
+                  {
+                    "ENMAX": 269.532,
+                    "TITEL": "PAW_PBE Ni 02Aug2007",
+                    "sha256": "bde0b7a69dbbe5155e6aeef3a1bec4c2f1dadf9dd7abd715899ab051906b2808",
+                    "symbol": "Ni"
+                  },
+                  {
+                    "ENMAX": 400.0,
+                    "TITEL": "PAW_PBE O 08Apr2002",
+                    "sha256": "8a74b9a1f5fdb3d0c3e0183c7873177abdbef07d407b310b7edcd9ed0a3eea64",
+                    "symbol": "O"
+                  }
+                ],
+                "rule": {
+                  "id": "bmd_compute.plane_wave_cutoff",
+                  "version": 1
+                },
+                "safety_factor": 1.3
+              }
+            },
+            "poscar": {
+              "num_sites": 2,
+              "reduced_formula": "NiO",
+              "sha256": "1b7718d77617e45eeaae4b02ce297f20f81abad75defe81044a2ec6449883aab"
+            },
+            "potcar_symbols": [
+              "Ni",
+              "O"
+            ],
+            "stage_type": "relax",
+            "theory": "pbe",
+            "vasp_executable": "vasp_std"
+          },
+          {
+            "incar": {
+              "settings": {
+                "ADDGRID": true,
+                "ALGO": "Normal",
+                "EDIFF": 1e-06,
+                "ENCUT": 700.0,
+                "ISMEAR": -5,
+                "ISPIN": 2,
+                "LAECHG": true,
+                "LASPH": true,
+                "LCHARG": true,
+                "LDAU": true,
+                "LDAUJ": [
+                  0,
+                  0
+                ],
+                "LDAUL": [
+                  2,
+                  0
+                ],
+                "LDAUPRINT": 1,
+                "LDAUTYPE": 2,
+                "LDAUU": [
+                  6.2,
+                  0
+                ],
+                "LELF": true,
+                "LMAXMIX": 4,
+                "LORBIT": 11,
+                "LREAL": false,
+                "LVTOT": true,
+                "LWAVE": false,
+                "MAGMOM": [
+                  5,
+                  0.6
+                ],
+                "NCORE": 4,
+                "NEDOS": 4001,
+                "NELM": 200,
+                "NSW": 0,
+                "PREC": "Accurate",
+                "SIGMA": 0.05
+              },
+              "sha256": "d8ea41fc4a7d390f5cf079522b55fdc1bba985006ad212877e911b4b348f313d"
+            },
+            "index": 3,
+            "kpoints": {
+              "kpts": [
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "kpts_shift": [
+                0,
+                0,
+                0
+              ],
+              "num_kpts": 0,
+              "sha256": "54f499edff4a4d085a1079a6ade6388e15c21c705eb30d50fb3276d70dcfd351",
+              "style": "Gamma"
+            },
+            "modifiers": [
+              "dft_u",
+              "spin_polarized"
+            ],
+            "options": {
+              "dft_u": {
+                "LDAUTYPE": 2,
+                "deciding_anion": "O",
+                "parameter_source": "pymatgen.io.vasp.sets.MPRelaxSet (MPRelaxSet.yaml INCAR LDAU*)",
+                "policy_id": "bmd_compute.dft_u",
+                "policy_version": 1,
+                "species": {
+                  "Ni": {
+                    "J": 0,
+                    "L": 2,
+                    "U": 6.2
+                  },
+                  "O": {
+                    "J": 0,
+                    "L": 0,
+                    "U": 0
+                  }
+                }
+              }
+            },
+            "poscar": {
+              "num_sites": 2,
+              "reduced_formula": "NiO",
+              "sha256": "1b7718d77617e45eeaae4b02ce297f20f81abad75defe81044a2ec6449883aab"
+            },
+            "potcar_symbols": [
+              "Ni",
+              "O"
+            ],
+            "stage_type": "static",
+            "theory": "pbe",
+            "vasp_executable": "vasp_std"
+          }
+        ]
+      },
+      "software": {
+        "modules": [
+          "intel/rocky8-oneAPI-2023",
+          "vasp/rocky8-intel-6.4.1"
+        ],
+        "runtime_parity_packages": {
+          "atomate2": "0.1.5",
+          "custodian": "2025.12.14",
+          "emmet-core": "0.87.1",
+          "jobflow": "0.1.19",
+          "pymatgen": "2026.5.4",
+          "pymatgen-core": "2026.7.16",
+          "spglib": "2.7.0"
+        }
+      },
+      "structure": {
+        "canonical_sha256": "cd22c30d05a70bd4b714ce0997fc91ca7b190a42bed4acb01c7f857c69714e08",
+        "crystal_system": "cubic",
+        "formula": "Ni1 O1",
+        "natoms": 2,
+        "reduced_formula": "NiO",
+        "space_group_number": 221,
+        "space_group_symbol": "Pm-3m",
+        "volume": 79.507
+      },
+      "workflow": {
+        "recipe": "relaxed_energy",
+        "stage_count": 3,
+        "stages": [
+          {
+            "index": 1,
+            "modifiers": [
+              "dft_u",
+              "spin_polarized"
+            ],
+            "options": {
+              "dft_u": {
+                "LDAUTYPE": 2,
+                "deciding_anion": "O",
+                "parameter_source": "pymatgen.io.vasp.sets.MPRelaxSet (MPRelaxSet.yaml INCAR LDAU*)",
+                "policy_id": "bmd_compute.dft_u",
+                "policy_version": 1,
+                "species": {
+                  "Ni": {
+                    "J": 0,
+                    "L": 2,
+                    "U": 6.2
+                  },
+                  "O": {
+                    "J": 0,
+                    "L": 0,
+                    "U": 0
+                  }
+                }
+              },
+              "geometry_relaxation": {
+                "pass": 1,
+                "protocol": "bmd_compute.geometry_relaxation",
+                "version": 1
+              },
+              "plane_wave_cutoff": {
+                "ENCUT": 550,
+                "functional": "PBE_64",
+                "increment_ev": 50,
+                "max_enmax_ev": 400.0,
+                "metadata": {
+                  "digest": "sha256:f12a154be6c5faefeeebd1c48a62422921ca840b86c02efc10d660c26bf87294",
+                  "schema": "bmd_compute.potcar_enmax",
+                  "schema_version": 1,
+                  "synthetic": false
+                },
+                "potcars": [
+                  {
+                    "ENMAX": 269.532,
+                    "TITEL": "PAW_PBE Ni 02Aug2007",
+                    "sha256": "bde0b7a69dbbe5155e6aeef3a1bec4c2f1dadf9dd7abd715899ab051906b2808",
+                    "symbol": "Ni"
+                  },
+                  {
+                    "ENMAX": 400.0,
+                    "TITEL": "PAW_PBE O 08Apr2002",
+                    "sha256": "8a74b9a1f5fdb3d0c3e0183c7873177abdbef07d407b310b7edcd9ed0a3eea64",
+                    "symbol": "O"
+                  }
+                ],
+                "rule": {
+                  "id": "bmd_compute.plane_wave_cutoff",
+                  "version": 1
+                },
+                "safety_factor": 1.3
+              }
+            },
+            "stage_type": "relax",
+            "theory": "pbe",
+            "vasp_executable": "vasp_std"
+          },
+          {
+            "index": 2,
+            "modifiers": [
+              "dft_u",
+              "spin_polarized"
+            ],
+            "options": {
+              "dft_u": {
+                "LDAUTYPE": 2,
+                "deciding_anion": "O",
+                "parameter_source": "pymatgen.io.vasp.sets.MPRelaxSet (MPRelaxSet.yaml INCAR LDAU*)",
+                "policy_id": "bmd_compute.dft_u",
+                "policy_version": 1,
+                "species": {
+                  "Ni": {
+                    "J": 0,
+                    "L": 2,
+                    "U": 6.2
+                  },
+                  "O": {
+                    "J": 0,
+                    "L": 0,
+                    "U": 0
+                  }
+                }
+              },
+              "geometry_convergence": {
+                "acceptance": {
+                  "max_abs_pressure_kbar": 1.0,
+                  "max_abs_stress_component_kbar": 2.0,
+                  "max_force_ev_a": 0.001,
+                  "max_magnetisation_change_mub": 0.1
+                },
+                "initial_encut": 550,
+                "max_refinements": 1,
+                "probe_encut": 850,
+                "refinement_encut": 700,
+                "rule": {
+                  "id": "bmd_compute.geometry_convergence",
+                  "version": 1
+                }
+              },
+              "geometry_relaxation": {
+                "pass": 2,
+                "protocol": "bmd_compute.geometry_relaxation",
+                "version": 1
+              },
+              "plane_wave_cutoff": {
+                "ENCUT": 550,
+                "functional": "PBE_64",
+                "increment_ev": 50,
+                "max_enmax_ev": 400.0,
+                "metadata": {
+                  "digest": "sha256:f12a154be6c5faefeeebd1c48a62422921ca840b86c02efc10d660c26bf87294",
+                  "schema": "bmd_compute.potcar_enmax",
+                  "schema_version": 1,
+                  "synthetic": false
+                },
+                "potcars": [
+                  {
+                    "ENMAX": 269.532,
+                    "TITEL": "PAW_PBE Ni 02Aug2007",
+                    "sha256": "bde0b7a69dbbe5155e6aeef3a1bec4c2f1dadf9dd7abd715899ab051906b2808",
+                    "symbol": "Ni"
+                  },
+                  {
+                    "ENMAX": 400.0,
+                    "TITEL": "PAW_PBE O 08Apr2002",
+                    "sha256": "8a74b9a1f5fdb3d0c3e0183c7873177abdbef07d407b310b7edcd9ed0a3eea64",
+                    "symbol": "O"
+                  }
+                ],
+                "rule": {
+                  "id": "bmd_compute.plane_wave_cutoff",
+                  "version": 1
+                },
+                "safety_factor": 1.3
+              }
+            },
+            "stage_type": "relax",
+            "theory": "pbe",
+            "vasp_executable": "vasp_std"
+          },
+          {
+            "index": 3,
+            "modifiers": [
+              "dft_u",
+              "spin_polarized"
+            ],
+            "options": {
+              "dft_u": {
+                "LDAUTYPE": 2,
+                "deciding_anion": "O",
+                "parameter_source": "pymatgen.io.vasp.sets.MPRelaxSet (MPRelaxSet.yaml INCAR LDAU*)",
+                "policy_id": "bmd_compute.dft_u",
+                "policy_version": 1,
+                "species": {
+                  "Ni": {
+                    "J": 0,
+                    "L": 2,
+                    "U": 6.2
+                  },
+                  "O": {
+                    "J": 0,
+                    "L": 0,
+                    "U": 0
+                  }
+                }
+              }
+            },
+            "stage_type": "static",
+            "theory": "pbe",
+            "vasp_executable": "vasp_std"
+          }
+        ]
+      }
+    },
+    "content_type": "application/json",
+    "status": 200
+  }
+}

@@ -189,6 +189,10 @@ def schema_errors(instance, schema, root=None, path="$"):
                 errors.append(f"{path}: unexpected property {key}")
             elif isinstance(schema.get("additionalProperties"), dict):
                 errors += schema_errors(value, schema["additionalProperties"], root, f"{path}.{key}")
+    if isinstance(instance, list) and len(instance) < schema.get("minItems", 0):
+        errors.append(f"{path}: fewer than {schema['minItems']} items")
+    if isinstance(instance, list) and "maxItems" in schema and len(instance) > schema["maxItems"]:
+        errors.append(f"{path}: more than {schema['maxItems']} items")
     if isinstance(instance, list) and "items" in schema:
         for index, item in enumerate(instance):
             errors += schema_errors(item, schema["items"], root, f"{path}[{index}]")

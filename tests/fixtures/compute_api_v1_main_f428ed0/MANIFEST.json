@@ -1,0 +1,27 @@
+{
+  "compute_commit": "f428ed065a42cd2037de94f46f590de4495debcb",
+  "files": {
+    "Bi2Se3.POSCAR": "3b6a7a0f65dc43a834082087a8de04a4ad108d2d8a5ea0b33019752ab735fa81",
+    "NiO.POSCAR": "1b7dd427ec1e9dc84153b000742cc50cdad0a45fba4620527e0b99b44c85a33b",
+    "Si.POSCAR": "07e98b2b06f8944dc81a42a5eb010ec7b8a0b5f1dca73b893dc67293c575f222",
+    "attempt_get_completed_si_relaxed_energy.json": "f4c6986fbf9dd5e9571522b4234aa351b4920f5c9188065e92f29ab8340d853c",
+    "attempt_get_prepared_bi2se3_energy_only.json": "abd17d04555e60b117d629f1ea9397e873108b12b7a128200443e2e57f61e037",
+    "attempt_get_prepared_si_relaxed_energy.json": "c3a484cdd4373df52b3c4da1711d62dd84b06e64956f587b768c1282f169f2f6",
+    "attempt_get_submitted_bi2se3_energy_only.json": "937b5c0c3fab8c98b1e808ea7706633bd6a9bf3eccc958d113cbd0ff8455cb70",
+    "attempt_get_submitted_si_relaxed_energy.json": "864edb9bd7154c3e63f2a23a0c4462c43b31cbe5226f48e93114ad5a09717bfa",
+    "attempt_prepare_bi2se3_energy_only.json": "efa121a460b227b39fe9ea71d145b843179353b5b21b2255f0523fcc1198fd2c",
+    "attempt_prepare_si_relaxed_energy.json": "818fd29284a57528b4c309931a439665a1ba51e8da1695a45e1f1cf454498b04",
+    "attempt_submit_bi2se3_energy_only.json": "1ee55f5d5e60c303a92e8f1636fa1fc13e666a2077555606b4c9d70e402e3bfb",
+    "attempt_submit_si_relaxed_energy.json": "73e9c3264a70ebf6d68c23f7947275ab25784143dcc3c420844dd967d641093f",
+    "plan_bi2se3_poscar_electronic_dos.json": "b39b647b7206a3383d0ac28ce7021b0a327cc90b26c32ba237396277d38d0f18",
+    "plan_bi2se3_poscar_energy_only.json": "05761b506cfc27997e9c585a7984c710fcc79afca1191fc6834802acdfc61d8c",
+    "plan_bi2se3_poscar_relaxed_energy.json": "38c6403444b5ea535686b979b40c2778eef1987a7fe69dd268879f8f8481b4e0",
+    "plan_nio_poscar_relaxed_energy.json": "1ce87293b9aa6b22066a25e2bb0684dfcf6d6242b869491f1b92dae9c400ec6a",
+    "plan_si_custom_pbe_relax_hse06_static.json": "0015447a01e6b169fb7aef6c0717f99aeb74931c2cd31015b53a69e6daea2c08",
+    "plan_si_poscar_electronic_band_structure.json": "89cff73cb9abcdf7b2e889817dd106430dee58d7fae1a70b592bf2c21ccfa14a",
+    "plan_si_poscar_relaxed_energy.json": "fc06ce9e267f32694dc2c4afc2c3723414df0dc8131dfa00f892955ee210eda4",
+    "plan_si_relaxed_energy_manual.json": "4a807b19b01c039887ce8040c04ad09c935b8715cff3f844b0006cbb243ae269"
+  },
+  "schema": "bmd_run.compute_api_fixtures",
+  "schema_version": 1
+}

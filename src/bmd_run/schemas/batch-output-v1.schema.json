@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bmd_run.batch_output/1",
   "title": "BMD Run batch output document, schema version 1",
-  "description": "Emitted on stdout by 'bmd-run batch MANIFEST --json' (command 'batch') and 'bmd-run batch status MANIFEST --json' (command 'batch_status'), on success and on error. One entry per manifest calculation, in manifest order. 'category' is the client's classification (pending, submitted, completed, failed, uncertain); 'action' is what this run did ('batch' only). Plan, attempt and scheduler values are the client's projections of BMD Compute machine API v1 responses (bmd-compute e3fbb3b), with the same rules as bmd_run.machine_output v1: no Compute prose and never the API token. resources.requested_memory_gb is the memory requested for the job, not measured peak memory.",
+  "description": "Emitted on stdout by 'bmd-run batch MANIFEST --json' (command 'batch') and 'bmd-run batch status MANIFEST --json' (command 'batch_status'), on success and on error. One entry per manifest calculation, in manifest order. 'category' is the client's classification (pending, submitted, completed, failed, uncertain); 'action' is what this run did ('batch' only). Plan, attempt and scheduler values are the client's projections of BMD Compute machine API v1 responses (bmd-compute e3fbb3b, re-verified at f428ed0), with the same rules as bmd_run.machine_output v1: no Compute prose and never the API token. resources.requested_memory_gb is the memory requested for the job, not measured peak memory.",
   "type": "object",
   "additionalProperties": false,
   "required": [
