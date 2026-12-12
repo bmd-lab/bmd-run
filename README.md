@@ -11,7 +11,7 @@ distribution and import package are all `bmd-run` / `bmd_run`.
 **Status:** the read/build commands are a proof of concept against frozen
 `bmd-compute` v1.0.0. Milestone R1 added a separate, authenticated `bmd-run api`
 capability for one calculation at a time through BMD Compute's machine API v1
-(bmd-compute `e3fbb3b`), and Milestone R2 wraps it in one command. See
+(bmd-compute `e3fbb3b`, re-verified against main `f428ed0`), and Milestone R2 wraps it in one command. See
 `ARCHITECTURE.md` for the design and its reasoning.
 
 ## Running a calculation
@@ -426,7 +426,7 @@ The `api` commands write `schema: "bmd_run.machine_output"`, `schema_version: 1`
 (`src/bmd_run/schemas/machine-output-v1.schema.json`) with the same rules: no
 Compute prose (error messages, suggestions, option text, module names, the
 space-group symbol) is relayed; vocabulary values are the client's copies of a
-closed vocabulary pinned to bmd-compute `e3fbb3b` (`api_vocabulary.py`);
+closed vocabulary pinned to bmd-compute `e3fbb3b` and re-verified at `f428ed0` (`api_vocabulary.py`);
 digests, job IDs and timestamps are re-rendered after strict pattern checks.
 
 ## No Compute text reaches output
@@ -545,6 +545,9 @@ The suite includes:
 - for `bmd-run api`: a fake BMD Compute served over real HTTP on 127.0.0.1 from
   responses recorded from bmd-compute `e3fbb3b` with Compute's own in-memory fake
   POWER (`tests/fixtures/compute_api_v1/`, `tools/record_machine_api_fixtures.py`).
+  Plans and attempts from bmd-compute main `f428ed0` (automatic SOC with a
+  non-collinear `MAGMOM`, band structure, DFT+U, manual resources) are in
+  `tests/fixtures/compute_api_v1_main_f428ed0/`, recorded the same way.
   It covers POSCAR, CIF, Desired Output and Custom requests, scopes, the endpoint
   allowlist, persistence before Prepare, Prepare -> Submit, repeated and
   interrupted requests, changed-request rejection, malformed responses and token

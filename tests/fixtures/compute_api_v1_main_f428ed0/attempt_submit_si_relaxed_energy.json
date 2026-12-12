@@ -1,0 +1,48 @@
+{
+  "case": "attempt_submit_si_relaxed_energy",
+  "request": {
+    "body": {
+      "expected_plan_digest": "sha256:bb72598a4a07397929df80fa15ed20bbf547d7a327bb663a654d68d5c1339f66",
+      "structure": {
+        "format": "poscar",
+        "text": "Si\n5.43\n0.0 0.5 0.5\n0.5 0.0 0.5\n0.5 0.5 0.0\nSi\n2\ndirect\n0.0 0.0 0.0\n0.25 0.25 0.25\n"
+      },
+      "submit": true,
+      "workflow": {
+        "desired_output": "relaxed_energy"
+      }
+    },
+    "method": "PUT",
+    "path": "/api/v1/attempts/9c3e5a77-2d4f-4b80-9ca3-4e5f6a7b8c9d",
+    "principal": "runner"
+  },
+  "response": {
+    "body": {
+      "api_version": "v1",
+      "attempt_id": "9c3e5a77-2d4f-4b80-9ca3-4e5f6a7b8c9d",
+      "created_at": "2026-10-10T00:00:00Z",
+      "labels": {},
+      "plan_digest": "sha256:bb72598a4a07397929df80fa15ed20bbf547d7a327bb663a654d68d5c1339f66",
+      "resources": {
+        "account": "power-leeburton-users_v2",
+        "cpus": 24,
+        "memory_gb": 32,
+        "nodes": 1,
+        "partition": "leeburton-pool",
+        "qos": "owner100d",
+        "walltime": "02:00:00"
+      },
+      "scheduler": null,
+      "schema": "bmd_compute.api.attempt",
+      "schema_version": 1,
+      "state": "submitted",
+      "submission": {
+        "job_id": "920001",
+        "requested": true,
+        "submitted_at_local": "2026-10-10 00:00:00"
+      }
+    },
+    "content_type": "application/json",
+    "status": 200
+  }
+}

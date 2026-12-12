@@ -201,7 +201,7 @@ def _FAIL(field: str) -> bounded.ComputeFormatError:
     return bounded.ComputeFormatError(
         f"BMD Compute machine-API response field '{field}' does not match the machine API v1 contract "
         "the client parses. Nothing from this response was reported.",
-        suggestion="The service is not answering like the BMD Compute machine API v1 (bmd-compute e3fbb3b).",
+        suggestion="The service is not answering like the BMD Compute machine API v1 (bmd-compute f428ed0).",
     )
 
 
@@ -463,7 +463,7 @@ def _incar(settings, field) -> dict:
             withheld += 1
             continue
         kind, words = spec
-        projected = _incar_value(value, kind, words, f"{field}.value")
+        projected = _incar_value(value, kind, words, f"{field}.value", vectors=tag in VECTOR_TAGS)
         if projected is None:
             withheld += 1
             continue
@@ -477,9 +477,18 @@ def _incar_scalar(value, field):
     return _number(value, field)
 
 
-def _incar_value(value, kind, words, field):
+# INCAR tags Compute may send as one 3-vector per site (MAGMOM with LNONCOLLINEAR, e.g. under
+# automatic SOC at bmd-compute f428ed0). Every other list tag stays a flat list of scalars.
+VECTOR_TAGS = frozenset({"MAGMOM"})
+
+
+def _incar_value(value, kind, words, field, vectors=False):
     if kind == "list":
         items = _list(value, field) if isinstance(value, list) else [value]
+        if vectors and items and all(isinstance(item, list) for item in items):
+            # Non-collinear values (e.g. MAGMOM under automatic SOC) arrive as one
+            # 3-vector per site; they are carried as Compute sent them.
+            return [_vector3(item, field) for item in items]
         return [_incar_scalar(item, field) for item in items]
     if isinstance(value, list):
         return None
@@ -498,6 +507,14 @@ def _incar_value(value, kind, words, field):
     return None
 
 
+def _vector3(value, field) -> list:
+    """Exactly three finite numbers (one site's non-collinear vector)."""
+
+    if len(_list(value, field, 3)) != 3:
+        raise _FAIL(field)
+    return [_number(x, field) for x in value]
+
+
 def _word(value: str, words) -> Optional[str]:
     """Case-insensitive member of a tag's closed word list, in the client's spelling."""
 
@@ -510,7 +527,10 @@ def _word(value: str, words) -> Optional[str]:
 
 def render_incar_value(value) -> str:
     if isinstance(value, list):
-        return " ".join(bounded.render_number(item) for item in value)
+        # A list of 3-vectors is written as in an INCAR file: the vectors' components in order.
+        return " ".join(
+            bounded.render_number(x) for item in value for x in (item if isinstance(item, list) else [item])
+        )
     if isinstance(value, str):
         return value
     return bounded.render_number(value)
